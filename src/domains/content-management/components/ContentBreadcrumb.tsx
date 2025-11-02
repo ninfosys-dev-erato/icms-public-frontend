@@ -20,7 +20,7 @@ export function ContentBreadcrumb({ breadcrumbs, locale }: ContentBreadcrumbProp
 
   return (
     <div style={{ margin: '1rem 0', padding: '0.5rem 0' }}>
-      <Breadcrumb aria-label={t('breadcrumbNavigation')}>
+      <Breadcrumb aria-label={(locale === 'ne' ? 'ब्रेडक्रम्ब नेभिगेसन' : 'Breadcrumb navigation')}>
         {breadcrumbs.map((item, index) => (
           <CarbonBreadcrumbItem key={index} isCurrentPage={!!item.isActive}>
             {item.href && !item.isActive ? (

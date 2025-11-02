@@ -478,6 +478,7 @@ export default function CategoryListingView({
                   renderIcon={CloseIcon}
                   onClick={closeMobileSidebar}
                   aria-label={locale === "ne" ? "फिल्टर बन्द गर्नुहोस्" : "Close filters"}
+                  iconDescription={locale === "ne" ? "फिल्टर बन्द गर्नुहोस्" : "Close filters"}
                 />
               </div>
             )}
@@ -558,6 +559,8 @@ export default function CategoryListingView({
                         renderIcon={CloseIcon}
                         tooltipAlignment="center"
                         onClick={() => setQuery("")}
+                        aria-label={locale === "ne" ? "खोज खाली गर्नुहोस्" : "Clear search"}
+                        iconDescription={locale === "ne" ? "खोज खाली गर्नुहोस्" : "Clear search"}
                       />
 
                       <span className={styles.separator} aria-hidden="true">
@@ -571,6 +574,8 @@ export default function CategoryListingView({
                         renderIcon={SearchIcon}
                         tooltipAlignment="center"
                         onClick={handleSearch}
+                        aria-label={locale === "ne" ? "खोज लागू गर्नुहोस्" : "Apply search"}
+                        iconDescription={locale === "ne" ? "खोज लागू गर्नुहोस्" : "Apply search"}
                       />
                     </>
                   )}
@@ -590,11 +595,15 @@ export default function CategoryListingView({
                   title={isMobile 
                     ? (isMobileSidebarOpen ? (locale === "ne" ? "फिल्टर बन्द गर्नुहोस्" : "Close filters") : (locale === "ne" ? "फिल्टर खोल्नुहोस्" : "Open filters"))
                     : (showFilters ? (locale === "ne" ? "फिल्टर लुकाउनुहोस्" : "Hide filters") : (locale === "ne" ? "फिल्टर देखाउनुहोस्" : "Show filters"))
-                  } 
+                  }
+                  iconDescription={isMobile 
+                    ? (isMobileSidebarOpen ? (locale === "ne" ? "फिल्टर बन्द गर्नुहोस्" : "Close filters") : (locale === "ne" ? "फिल्टर खोल्नुहोस्" : "Open filters"))
+                    : (showFilters ? (locale === "ne" ? "फिल्टर लुकाउनुहोस्" : "Hide filters") : (locale === "ne" ? "फिल्टर देखाउनुहोस्" : "Show filters"))
+                  }
                 />
               </div>
               <div className={styles.controlsRight}>
-                <Button size="sm" kind="ghost" onClick={() => setSortAlpha(s => (s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none'))} hasIconOnly renderIcon={SortAscending} title={sortAlpha === 'none' ? 'Sort A→Z' : sortAlpha === 'asc' ? 'Sort Z→A' : 'Clear sorting'} />
+                <Button size="sm" kind="ghost" onClick={() => setSortAlpha(s => (s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none'))} hasIconOnly renderIcon={SortAscending} title={sortAlpha === 'none' ? 'Sort A→Z' : sortAlpha === 'asc' ? 'Sort Z→A' : 'Clear sorting'} iconDescription={sortAlpha === 'none' ? (locale === 'ne' ? 'A→Z अनुसार क्रमबद्ध गर्नुहोस्' : 'Sort A→Z') : sortAlpha === 'asc' ? (locale === 'ne' ? 'Z→A अनुसार क्रमबद्ध गर्नुहोस्' : 'Sort Z→A') : (locale === 'ne' ? 'क्रमबद्धता हटाउनुहोस्' : 'Clear sorting')} />
               </div>
             </div>
 
